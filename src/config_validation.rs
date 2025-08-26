@@ -1,0 +1,1 @@
+use crate::config::Config;\n\npub fn validate_config(config: &Config) -> Result<(), String> {\n    if config.version.is_empty() {\n        return Err(String::from("Configuration version cannot be empty."));\n    }\n    if config.settings.is_empty() {\n        return Err(String::from("Configuration settings cannot be empty."));\n    }\n    Ok(())\n}

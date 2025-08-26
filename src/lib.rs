@@ -1,2 +1,1 @@
-// Placeholder for library code
-// This file can be used to define shared functionality
+pub mod config;\npub mod config_validation;\n\npub use config::Config;\n\npub fn validate(config: &Config) -> Result<(), String> {\n    config_validation::validate_config(config)\n}
