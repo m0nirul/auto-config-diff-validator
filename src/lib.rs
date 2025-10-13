@@ -1,1 +1,5 @@
-pub mod config;\npub mod config_validation;\n\npub use config::Config;\n\npub fn validate(config: &Config) -> Result<(), String> {\n    config_validation::validate_config(config)\n}
+pub mod config;
+pub mod config_validation;
+pub mod config_comparison;
+
+pub use config_comparison::compare_configs;
