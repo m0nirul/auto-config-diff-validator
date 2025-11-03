@@ -1,16 +1,7 @@
-use serde::{Deserialize, Serialize};
+pub mod config_loader;
 
-#[derive(Serialize, Deserialize, Debug)]
-pub struct Config {
-    pub file_path: String,
-    pub compare_method: String,
-}
+pub use config_loader::Config;
 
-impl Config {
-    pub fn new(file_path: String, compare_method: String) -> Self {
-        Config {
-            file_path,
-            compare_method,
-        }
-    }
+pub fn get_config() -> Config {
+    config_loader::load_config("config.toml").expect("Failed to load config")
 }
