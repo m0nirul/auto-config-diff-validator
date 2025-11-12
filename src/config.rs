@@ -1,7 +1,14 @@
-pub mod config_loader;
+use crate::config_loader::load_config;
+use serde::Deserialize;
 
-pub use config_loader::Config;
+#[derive(Deserialize, Debug)]
+pub struct Config {
+    pub setting1: String,
+    pub setting2: i32,
+}
 
-pub fn get_config() -> Config {
-    config_loader::load_config("config.toml").expect("Failed to load config")
+impl Config {
+    pub fn load(path: &str) -> Result<Self, Box<dyn std::error::Error>> {
+        load_config(path)
+    }
 }

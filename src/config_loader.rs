@@ -1,15 +1,15 @@
 use std::fs;
+use std::io::Read;
 use serde::Deserialize;
 use std::error::Error;
 
-#[derive(Deserialize, Debug)]
-pub struct Config {
-    pub setting1: String,
-    pub setting2: i32,
-}
-
-pub fn load_config(file_path: &str) -> Result<Config, Box<dyn Error>> {
-    let data = fs::read_to_string(file_path)?;
-    let config: Config = toml::from_str(&data)?;
+pub fn load_config<T>(path: &str) -> Result<T, Box<dyn Error>>
+where
+    T: for<'a> Deserialize<'a>,
+{
+    let mut file = fs::File::open(path)?;
+    let mut contents = String::new();
+    file.read_to_string(&mut contents)?;
+    let config: T = toml::from_str(&contents)?;
     Ok(config)
 }
