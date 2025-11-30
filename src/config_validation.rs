@@ -1,1 +1,9 @@
-use crate::config::Config;\n\npub fn validate_config(config: &Config) -> Result<(), String> {\n    if config.version.is_empty() {\n        return Err(String::from("Configuration version cannot be empty."));\n    }\n    if config.settings.is_empty() {\n        return Err(String::from("Configuration settings cannot be empty."));\n    }\n    Ok(())\n}
+use crate::validation_utils::{load_config, validate_config};
+use serde_json::Value;
+
+pub fn validate(file_path: &str) -> bool {
+    match load_config(file_path) {
+        Ok(config) => validate_config(&config),
+        Err(_) => false,
+    }
+}
