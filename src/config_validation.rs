@@ -1,9 +1,16 @@
-use crate::validation_utils::{load_config, validate_config};
-use serde_json::Value;
+use crate::config::Config;
+use crate::validation_utils::validate_config;
 
-pub fn validate(file_path: &str) -> bool {
-    match load_config(file_path) {
-        Ok(config) => validate_config(&config),
-        Err(_) => false,
+pub struct ConfigValidator {
+    config: Config,
+}
+
+impl ConfigValidator {
+    pub fn new(config: Config) -> Self {
+        Self { config }
+    }
+
+    pub fn validate(&self) -> Result<(), String> {
+        validate_config(&self.config)
     }
 }
